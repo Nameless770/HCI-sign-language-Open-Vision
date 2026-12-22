@@ -19,12 +19,19 @@ The hand model (`hand_landmarker.task`, ~8 MB) downloads automatically on first 
 1. **Train (only once):** `python train.py`
    Learns the 24 letters from `dataset.csv` and saves `model.pkl`. After that it tests itself
    on people left out of training, which takes a few minutes; press `Ctrl+C` to skip the test.
-2. **Interpret:** `python interpret.py`
+2. **Start the program:** double-click `Start Open Vision.bat`, or `python interpret.py`
+   It opens a window with two tabs, **Sign language** and **Dashboard**. Closing the window also
+   turns the camera off.
    A clear letter is typed almost at once when your hand stops moving. If the program is less
    sure, or for a whole word, hold the sign for about half a second (the orange ring fills up).
    To type the same letter twice, drop your hand out of view between signs.
    The timings are constants at the top of `interpret.py`.
-   `Space` = space, `Backspace` = delete, `c` = clear, `q`/`Esc` = quit.
+   `Space` = space, `Backspace` = delete, `c` = clear, `t` = live test, `q` = quit.
+
+3. **Live test:** press **Start live test**
+   Asks for the 24 letters in random order and shows the hand shape to copy. Lower your hand
+   between letters. The Dashboard tab then shows which letters worked, how long they took and
+   which were mixed up. Answers are saved in `live_test.csv`.
 
 ## Expressions
 

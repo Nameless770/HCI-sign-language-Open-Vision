@@ -3,3 +3,4 @@ mediapipe
 scikit-learn
 numpy
 pillow
+pywebview

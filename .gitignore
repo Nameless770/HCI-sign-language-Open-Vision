@@ -2,3 +2,4 @@
 __pycache__/
 hand_landmarker.task
 model.pkl
+live_test.csv

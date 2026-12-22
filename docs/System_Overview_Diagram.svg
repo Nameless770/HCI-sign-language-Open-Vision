@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1910 1490" width="1910" height="1490" font-family="Segoe UI, Arial, sans-serif"><title>Open Vision: System Overview Diagram</title><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs><rect width="1910" height="1490" fill="#fff"/><text x="30" y="52" font-size="34" fill="#191919" font-weight="700" text-anchor="start">Open Vision: System Overview Diagram</text>
+<text x="30" y="84" font-size="18" fill="#555" font-weight="400" text-anchor="start">Turns hand signs from an ordinary webcam into text. After setup, everything runs offline on one laptop.</text>
+<rect x="330" y="110" width="1550" height="265" rx="16" fill="#eaf2fc"/>
+<text x="350" y="146" font-size="22" fill="#1b64be" font-weight="700">1. Training<tspan dx="14" font-size="16" font-weight="400" fill="#555">done once, before first use</tspan></text>
+<rect x="330" y="420" width="1550" height="300" rx="16" fill="#fdeee9"/>
+<text x="350" y="456" font-size="22" fill="#c8441d" font-weight="700">2. Live recognition<tspan dx="14" font-size="16" font-weight="400" fill="#555">repeats for every camera frame</tspan></text>
+<rect x="330" y="800" width="1550" height="260" rx="16" fill="#f2edfb"/>
+<text x="350" y="836" font-size="22" fill="#6a3fb5" font-weight="700">3. Test, controls and picture<tspan dx="14" font-size="16" font-weight="400" fill="#555"></tspan></text>
+<rect x="330" y="1180" width="1550" height="230" rx="16" fill="#e9f6ee"/>
+<text x="350" y="1216" font-size="22" fill="#0b7a3b" font-weight="700">4. Program window<tspan dx="14" font-size="16" font-weight="400" fill="#555"></tspan></text>
+<rect x="350" y="180" width="270" height="170" rx="26" fill="#f1f3f5" stroke="#1b64be" stroke-width="2"/>
+<text x="485.0" y="212" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Public datasets</text>
+<text x="485.0" y="239" font-size="17" fill="#555" font-weight="400" text-anchor="middle">ASL-HG: 23,889 samples</text>
+<text x="485.0" y="262" font-size="17" fill="#555" font-weight="400" text-anchor="middle">of 10 people</text>
+<text x="485.0" y="285" font-size="17" fill="#555" font-weight="400" text-anchor="middle">ASLNow!: 1,874 samples</text>
+<text x="485.0" y="308" font-size="17" fill="#555" font-weight="400" text-anchor="middle">of volunteers</text>
+<rect x="660" y="180" width="270" height="170" rx="26" fill="#f1f3f5" stroke="#1b64be" stroke-width="2"/>
+<text x="795.0" y="212" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Dataset</text>
+<text x="795.0" y="239" font-size="17" fill="#555" font-weight="400" text-anchor="middle">25,763 samples, no photos</text>
+<text x="795.0" y="262" font-size="17" fill="#555" font-weight="400" text-anchor="middle">24 letters (not J and Z)</text>
+<text x="795.0" y="285" font-size="17" fill="#555" font-weight="400" text-anchor="middle">person, letter, 42 numbers</text>
+<text x="795.0" y="336" font-size="15" fill="#1b64be" font-weight="600" text-anchor="middle">dataset.csv</text>
+<rect x="970" y="180" width="270" height="170" rx="10" fill="#fff" stroke="#1b64be" stroke-width="2"/>
+<text x="1105.0" y="212" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Model training</text>
+<text x="1105.0" y="239" font-size="17" fill="#555" font-weight="400" text-anchor="middle">Random Forest, 200 trees</text>
+<text x="1105.0" y="262" font-size="17" fill="#555" font-weight="400" text-anchor="middle">252 numbers per sample</text>
+<text x="1105.0" y="336" font-size="15" fill="#1b64be" font-weight="600" text-anchor="middle">train.py</text>
+<rect x="1280" y="180" width="270" height="170" rx="26" fill="#f1f3f5" stroke="#1b64be" stroke-width="2"/>
+<text x="1415.0" y="212" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Trained model</text>
+<text x="1415.0" y="239" font-size="17" fill="#555" font-weight="400" text-anchor="middle">gives a probability</text>
+<text x="1415.0" y="262" font-size="17" fill="#555" font-weight="400" text-anchor="middle">for each of the 24 letters</text>
+<text x="1415.0" y="336" font-size="15" fill="#1b64be" font-weight="600" text-anchor="middle">model.pkl</text>
+<rect x="1590" y="180" width="270" height="170" rx="10" fill="#fff" stroke="#1b64be" stroke-width="2"/>
+<text x="1725.0" y="212" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Accuracy check</text>
+<text x="1725.0" y="239" font-size="17" fill="#555" font-weight="400" text-anchor="middle">leaves out one person</text>
+<text x="1725.0" y="262" font-size="17" fill="#555" font-weight="400" text-anchor="middle">at a time and tests on them:</text>
+<text x="1725.0" y="285" font-size="17" fill="#555" font-weight="400" text-anchor="middle">96% correct on average</text>
+<text x="1725.0" y="336" font-size="15" fill="#1b64be" font-weight="600" text-anchor="middle">train.py</text>
+<path d="M620 265.0H655" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M930 265.0H965" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1240 265.0H1275" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1105 180V150H1725V175" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1415" y="142" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">tested on new people</text>
+<rect x="350" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="485.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Camera</text>
+<text x="485.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">takes a picture</text>
+<text x="485.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">and mirrors it</text>
+<text x="485.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">OpenCV</text>
+<rect x="660" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="795.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Hand tracking</text>
+<text x="795.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">finds one hand, left or right</text>
+<text x="795.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">and marks 21 points on it</text>
+<text x="795.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">(its model is downloaded</text>
+<text x="795.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">on first run)</text>
+<text x="795.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">MediaPipe, hand_landmarker.task</text>
+<rect x="970" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="1105.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Hand features</text>
+<text x="1105.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">wrist moved to the centre</text>
+<text x="1105.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">left hand mirrored</text>
+<text x="1105.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">scaled to one size</text>
+<text x="1105.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">= 42 numbers + 210 distances</text>
+<text x="1105.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py</text>
+<rect x="1280" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="1415.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Sign recognition</text>
+<text x="1415.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">First, rules for 9 expressions:</text>
+<text x="1415.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">HELLO, YES, NO, ROCK, WATER,</text>
+<text x="1415.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">I LOVE YOU, THANK YOU,</text>
+<text x="1415.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">GOODBYE, CALL ME</text>
+<text x="1415.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">Otherwise, the trained model</text>
+<text x="1415.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py, model.pkl</text>
+<rect x="1590" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="1725.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Typing logic</text>
+<text x="1725.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">averages the last 3 frames</text>
+<text x="1725.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">ignores signs under 60% sure</text>
+<text x="1725.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">clear, still letter: hold 0.1 s</text>
+<text x="1725.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">unsure letter or word: 0.5 s</text>
+<text x="1725.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">repeat a sign: lower the hand</text>
+<text x="1725.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">interpret.py</text>
+<path d="M620 592.5H655" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M930 592.5H965" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1240 592.5H1275" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1550 592.5H1585" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1415 350V485" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1425" y="403" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">used live</text>
+<path d="M1105 490V355" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1115" y="403" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">same feature code</text>
+<rect x="350" y="860" width="270" height="175" rx="26" fill="#f1f3f5" stroke="#6a3fb5" stroke-width="2"/>
+<text x="485.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Example hand shapes</text>
+<text x="485.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">one per letter, shown</text>
+<text x="485.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">during the test to copy</text>
+<text x="485.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">dataset.csv</text>
+<rect x="660" y="860" width="270" height="175" rx="26" fill="#f1f3f5" stroke="#6a3fb5" stroke-width="2"/>
+<text x="795.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Test results</text>
+<text x="795.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">one row per answer:</text>
+<text x="795.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">test, asked, typed,</text>
+<text x="795.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">confidence, seconds</text>
+<text x="795.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">live_test.csv</text>
+<rect x="970" y="860" width="270" height="175" rx="10" fill="#fff" stroke="#6a3fb5" stroke-width="2"/>
+<text x="1105.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Live test</text>
+<text x="1105.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">24 letters in random order</text>
+<text x="1105.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">first typed sign = the answer</text>
+<text x="1105.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">skip a letter or finish early</text>
+<text x="1105.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">dashboard.py</text>
+<rect x="1280" y="860" width="270" height="175" rx="10" fill="#fff" stroke="#6a3fb5" stroke-width="2"/>
+<text x="1415.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Buttons and keys</text>
+<text x="1415.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">Space, Delete, Clear</text>
+<text x="1415.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">start, skip or finish the test</text>
+<text x="1415.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">close the program</text>
+<text x="1415.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">interpret.py</text>
+<rect x="1590" y="860" width="270" height="175" rx="10" fill="#fff" stroke="#6a3fb5" stroke-width="2"/>
+<text x="1725.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Picture drawing</text>
+<text x="1725.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">hand points, sign, % sure</text>
+<text x="1725.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">progress ring and status</text>
+<text x="1725.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">typed text or test question</text>
+<text x="1725.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">ui.py</text>
+<path d="M1625 695V745H1105V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1290" y="738" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">typed signs, during a test</text>
+<path d="M1480 860V778H1690V700" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1585" y="771" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">edit the text</text>
+<path d="M1790 695V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1800" y="765" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">sign, text</text>
+<path d="M1280 947.5H1245" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M970 947.5H935" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="330" y="1095" width="1550" height="50" rx="10" fill="#333"/>
+<text x="1105" y="1127" font-size="18" fill="#fff" font-weight="600" text-anchor="middle">Local link (dashboard.py): pictures and results go to the window, button presses come back. Only this computer can reach it.</text>
+<path d="M485 1035V1090" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M795 1035V1090" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1725 1035V1090" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1415 1095V1040" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="350" y="1240" width="580" height="145" rx="10" fill="#fff" stroke="#0b7a3b" stroke-width="2"/>
+<text x="640.0" y="1272" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Dashboard tab</text>
+<text x="640.0" y="1299" font-size="17" fill="#555" font-weight="400" text-anchor="middle">% correct, skipped letters, typical time per letter</text>
+<text x="640.0" y="1322" font-size="17" fill="#555" font-weight="400" text-anchor="middle">result for every letter, slowest letters, mix-ups</text>
+<text x="640.0" y="1345" font-size="17" fill="#555" font-weight="400" text-anchor="middle">one test or all tests together, list of all answers</text>
+<text x="640.0" y="1371" font-size="15" fill="#0b7a3b" font-weight="600" text-anchor="middle">page.html</text>
+<rect x="970" y="1240" width="890" height="145" rx="10" fill="#fff" stroke="#0b7a3b" stroke-width="2"/>
+<text x="1415.0" y="1272" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Sign language tab</text>
+<text x="1415.0" y="1299" font-size="17" fill="#555" font-weight="400" text-anchor="middle">live camera picture with the sign, % sure, progress ring and typed text</text>
+<text x="1415.0" y="1322" font-size="17" fill="#555" font-weight="400" text-anchor="middle">buttons to edit the text, start the live test and close the program</text>
+<text x="1415.0" y="1345" font-size="17" fill="#555" font-weight="400" text-anchor="middle">during a test: the hand shape to copy, Skip letter and Finish test</text>
+<text x="1415.0" y="1371" font-size="15" fill="#0b7a3b" font-weight="600" text-anchor="middle">page.html, in a pywebview window</text>
+<path d="M795 1145V1235" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="805" y="1172" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">results</text>
+<path d="M1725 1145V1235" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1735" y="1172" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">picture, hand shape</text>
+<path d="M1415 1240V1150" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1425" y="1172" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">button presses</text>
+<rect x="30" y="420" width="170" height="120" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="115" y="450" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Start</text>
+<text x="115" y="475" font-size="15" fill="#333" font-weight="600" text-anchor="middle">Start Open Vision.bat</text>
+<text x="115" y="498" font-size="15" fill="#555" font-weight="400" text-anchor="middle">runs interpret.py and</text>
+<text x="115" y="518" font-size="15" fill="#555" font-weight="400" text-anchor="middle">opens the window</text>
+<path d="M200 455H325" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="570" width="170" height="815" rx="10" fill="#191919"/>
+<text x="115" y="950" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">User</text>
+<text x="115" y="980" font-size="16" fill="#ddd" font-weight="400" text-anchor="middle">signer, reader</text>
+<text x="115" y="1001" font-size="16" fill="#ddd" font-weight="400" text-anchor="middle">or learner</text>
+<path d="M200 592H345" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="265" y="582" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">hand signs</text>
+<path d="M330 1275H205" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="265" y="1242" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">text, feedback</text>
+<text x="265" y="1262" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">and results</text>
+<path d="M200 1335H325" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="265" y="1358" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">button and</text>
+<text x="265" y="1378" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">key presses</text>
+<rect x="350" y="1438" width="34" height="22" rx="5" fill="#fff" stroke="#555" stroke-width="2"/>
+<text x="396" y="1455" font-size="16" fill="#333" font-weight="400" text-anchor="start">Part of the program</text>
+<rect x="570" y="1438" width="34" height="22" rx="11" fill="#f1f3f5" stroke="#555" stroke-width="2"/>
+<text x="616" y="1455" font-size="16" fill="#333" font-weight="400" text-anchor="start">Saved data</text>
+<path d="M725 1449H765" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="780" y="1455" font-size="16" fill="#333" font-weight="400" text-anchor="start">Data flow</text>
+<text x="1880" y="1455" font-size="16" fill="#333" font-weight="400" text-anchor="end">Built with Python, OpenCV, MediaPipe, scikit-learn, NumPy, Pillow and pywebview</text></svg>

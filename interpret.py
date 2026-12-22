@@ -1,4 +1,5 @@
-"""Live webcam sign language interpreter. Run train.py first."""
+"""Open Vision: live sign language interpreter, live test and dashboard in one window.
+Run train.py first."""
 import pickle
 import time
 from collections import Counter, deque
@@ -7,8 +8,9 @@ import cv2
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 
+from dashboard import HERE, App, LiveTest
 from hands import MODEL_PATH, ensure_model, expression, features, model_input
-from ui import draw
+from ui import TEST_KEYS, TYPING_KEYS, draw
 
 # --- Settings: change these to trade speed against accuracy ---
 SMOOTH_FRAMES = 3       # average the probabilities over recent frames
@@ -19,7 +21,7 @@ SLOW_HOLD = 0.5         # seconds, for doubtful letters and whole words
 MOVING = 0.07           # hand shape change per frame that counts as moving
 
 # --- Setup: load the trained model, start the hand tracker, open the webcam ---
-with open("model.pkl", "rb") as f:
+with open(HERE / "model.pkl", "rb") as f:
     model = pickle.load(f)
 ensure_model()
 tracker = vision.HandLandmarker.create_from_options(vision.HandLandmarkerOptions(
@@ -33,6 +35,8 @@ if not cap.isOpened():
 recent = deque(maxlen=SMOOTH_FRAMES)
 text, held, typed, last_feats = "", None, None, 0
 held_since = moved_at = seen_at = 0.0
+test = None             # the live test, while one is running
+app = App()             # opens the window
 
 # --- Main loop: runs once for every camera frame ---
 while True:
@@ -73,6 +77,8 @@ while True:
     # 4. Allow the same sign again after it has gone (for double letters)
     if now - seen_at > 0.25:    # typed sign really gone, not one missed frame
         typed = None            # allow it again
+    if test:
+        test.update(bool(points), now)
 
     # 5. Type the sign once it has been held long enough:
     #    a short wait if it is clear and the hand is still, a longer one if not
@@ -83,22 +89,39 @@ while True:
         hold = FAST_HOLD if sure and now - moved_at >= FAST_HOLD else SLOW_HOLD
         progress = min((now - held_since) / hold, 1.0)
         if progress == 1 and current != typed:
-            text += current if len(current) == 1 else f" {current} "   # letter or expression
+            if test:
+                test.answer(current, confidence, now)
+            else:
+                text += current if len(current) == 1 else f" {current} "   # letter or expression
             typed, seen_at = current, now
 
-    # 6. Draw the window (see ui.py)
+    # 6. Draw the picture (see ui.py) and send it to the window
     typed_now = current is not None and current == typed
-    cv2.imshow("Open Vision", draw(frame, points, current, confidence, progress, typed_now, text))
+    app.show(draw(frame, points, current, confidence, progress, typed_now,
+                  test.prompt() if test else text, TEST_KEYS if test else TYPING_KEYS))
 
-    # 7. Keyboard: q or Esc = quit, Space = space, Backspace = delete, c = clear
-    key = cv2.waitKey(1) & 0xFF
-    if key in (27, ord("q")):
-        break
-    if key == ord(" "):
+    # 7. Keys and buttons: q = quit, Space = space, Backspace = delete, c = clear, t = live test.
+    #    During the test, Space skips a letter and q finishes the test
+    key = app.key()
+    if test:
+        if key == " ":
+            test.answer("", 0.0, now)
+        if key == "q" or test.done:
+            app.finished = test.count > 0
+            test = app.test = None
+    elif key == "t":
+        test = app.test = LiveTest(model.classes_)
+    elif key == " ":
         text += " "
-    elif key == 8:
+    elif key == "Backspace":
         text = text[:-1]
-    elif key == ord("c"):
+    elif key == "c":
         text = ""
+    elif key == "q":
+        break
+    if app.closed:
+        break
 
+cap.release()
+app.close()
 print("Final text:", text)
