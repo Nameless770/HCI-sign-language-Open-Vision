@@ -20,8 +20,10 @@ The hand model (`hand_landmarker.task`, ~8 MB) downloads automatically on first 
    Learns the 24 letters from `dataset.csv` and saves `model.pkl`. After that it tests itself
    on people left out of training, which takes a few minutes; press `Ctrl+C` to skip the test.
 2. **Interpret:** `python interpret.py`
-   Hold a sign steady for just under 1 s to type it (green bar fills up). To type the same
-   letter twice, drop your hand out of view between signs.
+   A clear letter is typed almost at once when your hand stops moving. If the program is less
+   sure, or for a whole word, hold the sign for about half a second (the orange ring fills up).
+   To type the same letter twice, drop your hand out of view between signs.
+   The timings are constants at the top of `interpret.py`.
    `Space` = space, `Backspace` = delete, `c` = clear, `q`/`Esc` = quit.
 
 ## Expressions
