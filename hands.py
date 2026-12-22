@@ -42,6 +42,15 @@ def expression(feats):
     reach = np.linalg.norm(pts, axis=1)
     fingers = [bool(reach[tip] > 1.2 * reach[tip - 2]) for tip in (8, 12, 16, 20)]  # straight?
     thumb_out = np.linalg.norm(pts[4] - pts[5]) > 0.6 * palm
+    x, y = pts[9]                                       # direction the hand points
+    down = y > abs(x)
+    side = not down and abs(x) > -1.5 * y               # stricter upwards: letters may lean
+    if all(fingers) and (side or down):                # open hand, turned
+        return "THANK YOU" if side else "GOODBYE"
+    if side and fingers == [True, True, True, False]:   # W turned sideways
+        return "WATER"
+    if side and fingers == [False, False, False, True] and thumb_out:   # phone gesture
+        return "CALL ME"
     if all(fingers) and thumb_out and np.linalg.norm(pts[8] - pts[20]) > 0.8 * palm:
         return "HELLO"                                  # open hand, fingers spread
     if fingers == [True, False, False, True]:

@@ -30,11 +30,15 @@ The hand model (`hand_landmarker.task`, ~8 MB) downloads automatically on first 
 
 | Hand | Types |
 |---|---|
-| Open hand, fingers spread | HELLO |
+| Open hand, fingers spread, pointing up | HELLO |
 | Thumb up | YES |
 | Thumb down | NO |
 | Thumb, index and little finger out | I LOVE YOU |
 | Index and little finger out | ROCK |
+| Open hand, fingers pointing sideways | THANK YOU |
+| Open hand, fingers pointing down | GOODBYE |
+| Three fingers (letter W) pointing sideways | WATER |
+| Thumb and little finger out, turned sideways like a phone | CALL ME |
 
 These are simple rules in `expression()` in `hands.py`, so they need no training.
 

@@ -15,7 +15,7 @@ def font(size):
         return ImageFont.load_default(size)
 
 
-HUGE, BIG, MEDIUM, SMALL = font(110), font(34), font(24), font(17)
+HUGE, BIG, WORD, MEDIUM, SMALL = font(110), font(34), font(30), font(24), font(17)
 
 
 def draw(frame, points, sign, confidence, progress, typed, text):
@@ -37,7 +37,7 @@ def draw(frame, points, sign, confidence, progress, typed, text):
     image = Image.fromarray(screen)
     pen = ImageDraw.Draw(image)
     if sign:
-        pen.text((x, y), sign, WHITE, HUGE if len(sign) == 1 else BIG, "mm")
+        pen.text((x, y), sign, WHITE, HUGE if len(sign) == 1 else WORD, "mm")
         pen.text((x, y + 185), f"{confidence:.0%} sure", GREY, SMALL, "mm")
     status = "Typed" if typed else "Hold still" if sign else "Not sure yet" if points else "Show your hand"
     pen.text((x, y + 150), status, WHITE, MEDIUM, "mm")
