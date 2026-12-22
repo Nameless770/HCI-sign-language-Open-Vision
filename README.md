@@ -1,0 +1,55 @@
+# Minimal Sign Language Interpreter
+
+Webcam → MediaPipe hand landmarks (21 points) → Random Forest → text on screen.
+
+The signs come from ready-made public datasets. **You do not need to record your own hand.**
+
+## Setup (Python 3.9–3.12)
+
+```bash
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+The hand model (`hand_landmarker.task`, ~8 MB) downloads automatically on first run.
+
+## Use
+
+1. **Train (only once):** `python train.py`
+   Learns the 24 letters from `dataset.csv` and saves `model.pkl`. After that it tests itself
+   on people left out of training, which takes a few minutes; press `Ctrl+C` to skip the test.
+2. **Interpret:** `python interpret.py`
+   Hold a sign steady for just under 1 s to type it (green bar fills up). To type the same
+   letter twice, drop your hand out of view between signs.
+   `Space` = space, `Backspace` = delete, `c` = clear, `q`/`Esc` = quit.
+
+## Expressions
+
+| Hand | Types |
+|---|---|
+| Open hand, fingers spread | HELLO |
+| Thumb up | YES |
+| Thumb down | NO |
+| Thumb, index and little finger out | I LOVE YOU |
+| Index and little finger out | ROCK |
+
+These are simple rules in `expression()` in `hands.py`, so they need no training.
+
+## Notes
+- Works for static signs: the ASL letters except J and Z, which need motion.
+- Left and right hands are mirrored to the same shape, so either hand works.
+- Accuracy on photos of a person the model never saw: 96% on average (92–100% per person).
+  Live use also depends on lighting and camera angle.
+
+## Where the signs come from
+
+`dataset.csv` holds 25,763 samples (person, letter, 42 numbers). It contains hand points only,
+no photos. It was made from two public datasets.
+
+| Dataset | Samples used | Licence |
+|---|---|---|
+| [ASL-HG](https://doi.org/10.17632/j4y5w2c8w9.1), Pranto et al., 2025 ([copy used](https://huggingface.co/datasets/juanjodurillo/asl-hg)) | 23,889 photos of 10 people | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [ASLNow!](https://huggingface.co/datasets/sid220/asl-now-fingerspelling), sid220, 2023 | 1,874 samples of volunteers signing into a camera | MIT |
+
+Changes made: J, Z and the digits were left out, and the photos were turned into hand points.
