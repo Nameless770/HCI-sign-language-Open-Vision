@@ -10,6 +10,7 @@ from mediapipe.tasks.python import BaseOptions, vision
 
 from dashboard import HERE, App, LiveTest
 from hands import MODEL_PATH, ensure_model, expression, features, model_input
+from movement import PATHS, STARTS, Movement
 from ui import TEST_KEYS, TYPING_KEYS, draw
 
 # --- Settings: change these to trade speed against accuracy ---
@@ -34,7 +35,10 @@ if not cap.isOpened():
 # --- Memory: what the program remembers between frames ---
 recent = deque(maxlen=SMOOTH_FRAMES)
 text, held, typed, last_feats = "", None, None, 0
-held_since = moved_at = seen_at = 0.0
+held_since = moved_at = seen_at = hand_at = 0.0
+movement = Movement()   # follows the fingertip for J and Z
+drawn = None            # the J or Z just drawn, until the hand is lowered
+before = None           # the still letter typed last by the hand in the picture
 test = None             # the live test, while one is running
 app = App()             # opens the window
 
@@ -58,7 +62,8 @@ while True:
     current, points, confidence, progress = None, None, 0.0, 0.0
     if result.hand_landmarks:
         points = [(p.x * w, p.y * h) for p in result.hand_landmarks[0]]
-        feats = features(points, result.handedness[0][0].category_name)
+        side = result.handedness[0][0].category_name
+        feats = features(points, side)
         if abs(feats - last_feats).max() > MOVING:
             moved_at = now
         last_feats = feats
@@ -71,8 +76,26 @@ while True:
             seen_at = now
         if confidence >= MIN_CONFIDENCE:
             current = best
+
+        # J and Z: compare the path of the fingertip once it stops moving
+        if not drawn:
+            sign, score = movement.update(points, side, now)
+            if sign and score >= MIN_CONFIDENCE:
+                drawn, drawn_score = sign, score
+                if test:
+                    test.answer(sign, score, now)
+                else:       # the hand was still before it moved: J replaces I, Z replaces D
+                    text = (text[:-1] if before and before in STARTS[sign] else text) + sign
+        if drawn:
+            current, confidence, typed, seen_at = drawn, drawn_score, drawn, now
+        elif movement.moving:
+            current = None
+        hand_at = now
     else:
         recent.clear()
+        if now - hand_at > 0.25:    # hand really gone, not one missed frame
+            movement.reset()
+            drawn = before = None
 
     # 4. Allow the same sign again after it has gone (for double letters)
     if now - seen_at > 0.25:    # typed sign really gone, not one missed frame
@@ -90,15 +113,16 @@ while True:
         progress = min((now - held_since) / hold, 1.0)
         if progress == 1 and current != typed:
             if test:
-                test.answer(current, confidence, now)
+                if current not in STARTS.get(test.asked, ""):   # J and Z begin with a still hand
+                    test.answer(current, confidence, now)
             else:
                 text += current if len(current) == 1 else f" {current} "   # letter or expression
-            typed, seen_at = current, now
+            typed, seen_at, before = current, now, current
 
     # 6. Draw the picture (see ui.py) and send it to the window
     typed_now = current is not None and current == typed
     app.show(draw(frame, points, current, confidence, progress, typed_now,
-                  test.prompt() if test else text, TEST_KEYS if test else TYPING_KEYS))
+                  test.prompt() if test else text, TEST_KEYS if test else TYPING_KEYS, movement.trail))
 
     # 7. Keys and buttons: q = quit, Space = space, Backspace = delete, c = clear, t = live test.
     #    During the test, Space skips a letter and q finishes the test
@@ -110,7 +134,7 @@ while True:
             app.finished = test.count > 0
             test = app.test = None
     elif key == "t":
-        test = app.test = LiveTest(model.classes_)
+        test = app.test = LiveTest([*model.classes_, *PATHS])
     elif key == " ":
         text += " "
     elif key == "Backspace":

@@ -41,45 +41,47 @@
 <path d="M1240 265.0H1275" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <path d="M1105 180V150H1725V175" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="1415" y="142" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">tested on new people</text>
-<rect x="350" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<rect x="350" y="490" width="270" height="222" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
 <text x="485.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Camera</text>
 <text x="485.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">takes a picture</text>
 <text x="485.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">and mirrors it</text>
-<text x="485.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">OpenCV</text>
-<rect x="660" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="485.0" y="698" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">OpenCV</text>
+<rect x="660" y="490" width="270" height="222" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
 <text x="795.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Hand tracking</text>
 <text x="795.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">finds one hand, left or right</text>
 <text x="795.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">and marks 21 points on it</text>
 <text x="795.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">(its model is downloaded</text>
 <text x="795.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">on first run)</text>
-<text x="795.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">MediaPipe, hand_landmarker.task</text>
-<rect x="970" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="795.0" y="698" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">MediaPipe, hand_landmarker.task</text>
+<rect x="970" y="490" width="270" height="222" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
 <text x="1105.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Hand features</text>
 <text x="1105.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">wrist moved to the centre</text>
 <text x="1105.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">left hand mirrored</text>
 <text x="1105.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">scaled to one size</text>
 <text x="1105.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">= 42 numbers + 210 distances</text>
-<text x="1105.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py</text>
-<rect x="1280" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="1105.0" y="698" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py</text>
+<rect x="1280" y="490" width="270" height="222" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
 <text x="1415.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Sign recognition</text>
 <text x="1415.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">First, rules for 9 expressions:</text>
 <text x="1415.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">HELLO, YES, NO, ROCK, WATER,</text>
 <text x="1415.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">I LOVE YOU, THANK YOU,</text>
 <text x="1415.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">GOODBYE, CALL ME</text>
-<text x="1415.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">Otherwise, the trained model</text>
-<text x="1415.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py, model.pkl</text>
-<rect x="1590" y="490" width="270" height="205" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
+<text x="1415.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">J and Z: path of the fingertip</text>
+<text x="1415.0" y="664" font-size="17" fill="#555" font-weight="400" text-anchor="middle">Otherwise, the trained model</text>
+<text x="1415.0" y="698" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">hands.py, movement.py, model.pkl</text>
+<rect x="1590" y="490" width="270" height="222" rx="10" fill="#fff" stroke="#c8441d" stroke-width="2"/>
 <text x="1725.0" y="522" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Typing logic</text>
 <text x="1725.0" y="549" font-size="17" fill="#555" font-weight="400" text-anchor="middle">averages the last 3 frames</text>
 <text x="1725.0" y="572" font-size="17" fill="#555" font-weight="400" text-anchor="middle">ignores signs under 60% sure</text>
 <text x="1725.0" y="595" font-size="17" fill="#555" font-weight="400" text-anchor="middle">clear, still letter: hold 0.1 s</text>
 <text x="1725.0" y="618" font-size="17" fill="#555" font-weight="400" text-anchor="middle">unsure letter or word: 0.5 s</text>
-<text x="1725.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">repeat a sign: lower the hand</text>
-<text x="1725.0" y="681" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">interpret.py</text>
-<path d="M620 592.5H655" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M930 592.5H965" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M1240 592.5H1275" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
-<path d="M1550 592.5H1585" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1725.0" y="641" font-size="17" fill="#555" font-weight="400" text-anchor="middle">J, Z: when the finger stops</text>
+<text x="1725.0" y="664" font-size="17" fill="#555" font-weight="400" text-anchor="middle">repeat a sign: lower the hand</text>
+<text x="1725.0" y="698" font-size="15" fill="#c8441d" font-weight="600" text-anchor="middle">interpret.py</text>
+<path d="M620 601.0H655" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M930 601.0H965" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1240 601.0H1275" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1550 601.0H1585" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <path d="M1415 350V485" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="1425" y="403" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">used live</text>
 <path d="M1105 490V355" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
@@ -87,8 +89,9 @@
 <rect x="350" y="860" width="270" height="175" rx="26" fill="#f1f3f5" stroke="#6a3fb5" stroke-width="2"/>
 <text x="485.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Example hand shapes</text>
 <text x="485.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">one per letter, shown</text>
-<text x="485.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">during the test to copy</text>
-<text x="485.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">dataset.csv</text>
+<text x="485.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">during the test to copy,</text>
+<text x="485.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">with the path of J and Z</text>
+<text x="485.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">dataset.csv, movement.py</text>
 <rect x="660" y="860" width="270" height="175" rx="26" fill="#f1f3f5" stroke="#6a3fb5" stroke-width="2"/>
 <text x="795.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Test results</text>
 <text x="795.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">one row per answer:</text>
@@ -97,7 +100,7 @@
 <text x="795.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">live_test.csv</text>
 <rect x="970" y="860" width="270" height="175" rx="10" fill="#fff" stroke="#6a3fb5" stroke-width="2"/>
 <text x="1105.0" y="892" font-size="20" fill="#191919" font-weight="600" text-anchor="middle">Live test</text>
-<text x="1105.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">24 letters in random order</text>
+<text x="1105.0" y="919" font-size="17" fill="#555" font-weight="400" text-anchor="middle">26 letters in random order</text>
 <text x="1105.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">first typed sign = the answer</text>
 <text x="1105.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">skip a letter or finish early</text>
 <text x="1105.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">dashboard.py</text>
@@ -113,11 +116,11 @@
 <text x="1725.0" y="942" font-size="17" fill="#555" font-weight="400" text-anchor="middle">progress ring and status</text>
 <text x="1725.0" y="965" font-size="17" fill="#555" font-weight="400" text-anchor="middle">typed text or test question</text>
 <text x="1725.0" y="1021" font-size="15" fill="#6a3fb5" font-weight="600" text-anchor="middle">ui.py</text>
-<path d="M1625 695V745H1105V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1625 712V745H1105V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="1290" y="738" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">typed signs, during a test</text>
-<path d="M1480 860V778H1690V700" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1480 860V778H1690V717" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="1585" y="771" font-size="15.5" fill="#333" font-weight="400" text-anchor="middle">edit the text</text>
-<path d="M1790 695V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1790 712V855" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <text x="1800" y="765" font-size="15.5" fill="#333" font-weight="400" text-anchor="start">sign, text</text>
 <path d="M1280 947.5H1245" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
 <path d="M970 947.5H935" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>

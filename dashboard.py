@@ -12,6 +12,8 @@ from pathlib import Path
 
 import cv2
 
+from movement import PATHS, SHAPES
+
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "live_test.csv"        # one row per answer, all tests together
 COLUMNS = ["test", "asked", "typed", "confidence", "seconds"]
@@ -79,6 +81,7 @@ def load_shapes():
         for person, letter, *numbers in csv.reader(f):
             if letter not in shapes:
                 shapes[letter] = [float(n) for n in numbers]
+    shapes.update({letter: shapes[start] for letter, start in SHAPES.items()})   # J and Z
     return shapes
 
 
@@ -141,7 +144,7 @@ class App:
         test = self.test
         asked = test.asked if test else None
         return {"rows": load_results(), "testing": test is not None, "finished": self.finished,
-                "asked": asked, "shape": self.shapes.get(asked)}
+                "asked": asked, "shape": self.shapes.get(asked), "path": PATHS.get(asked)}
 
     def stream(self, request):
         """Send camera pictures until the window is closed."""

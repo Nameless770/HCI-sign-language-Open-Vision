@@ -20,8 +20,9 @@ def font(size):
 HUGE, BIG, WORD, MEDIUM, SMALL = font(110), font(34), font(30), font(24), font(17)
 
 
-def draw(frame, points, sign, confidence, progress, typed, text, keys=TYPING_KEYS):
-    """Return the finished window image. typed: the shown sign is already in the text."""
+def draw(frame, points, sign, confidence, progress, typed, text, keys=TYPING_KEYS, trail=()):
+    """Return the finished window image. typed: the shown sign is already in the text.
+    trail: the path of the fingertip while J or Z is drawn."""
     h, w = frame.shape[:2]
     if points:
         pts = np.int32(points)
@@ -29,6 +30,8 @@ def draw(frame, points, sign, confidence, progress, typed, text, keys=TYPING_KEY
             cv2.polylines(frame, [pts[list(bone)]], False, WHITE, 2, cv2.LINE_AA)
         for p in pts:
             cv2.circle(frame, p.tolist(), 5, ORANGE, -1, cv2.LINE_AA)
+    if len(trail) > 1:
+        cv2.polylines(frame, [np.int32(trail)], False, ORANGE, 6, cv2.LINE_AA)
 
     screen = cv2.copyMakeBorder(frame, 0, BAR, 0, PANEL, cv2.BORDER_CONSTANT, value=DARK)
     x, y = w + PANEL // 2, 190      # ring: fills while holding, solid once typed
@@ -41,7 +44,7 @@ def draw(frame, points, sign, confidence, progress, typed, text, keys=TYPING_KEY
     if sign:
         pen.text((x, y), sign, WHITE, HUGE if len(sign) == 1 else WORD, "mm")
         pen.text((x, y + 185), f"{confidence:.0%} sure", GREY, SMALL, "mm")
-    status = "Typed" if typed else "Hold still" if sign else "Not sure yet" if points else "Show your hand"
+    status = "Typed" if typed else "Hold still" if sign else "Drawing" if len(trail) else "Not sure yet" if points else "Show your hand"
     pen.text((x, y + 150), status, WHITE, MEDIUM, "mm")
     for i, (key, action) in enumerate(keys):
         pen.text((w + 40, h - 136 + 26 * i), key, WHITE, SMALL)
